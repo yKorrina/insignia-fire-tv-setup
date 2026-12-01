@@ -20,4 +20,4 @@ The photos in `launcher/app/src/main/res/drawable-nodpi/` (screensaver and backg
 
 Fonts: [Outfit](https://fonts.google.com/specimen/Outfit) and [Open Sans](https://fonts.google.com/specimen/Open+Sans), SIL Open Font License.
 
-Original project: [tv-vibehack](https://github.com/Gathin23/tv-vibehack) by Gathin, MIT license.
+Original projects: [fire-tv-cleanup](https://github.com/itsmeterrylin/fire-tv-cleanup) by itsmeterrylin (the prompt, scripts and launcher this is built from), forked from [tv-vibehack](https://github.com/Gathin23/tv-vibehack) by Gathin, MIT license.

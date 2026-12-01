@@ -5,6 +5,10 @@ preinstalled apps I don't use, and swaps Amazon's home screen for a simple black
 
 Nothing gets deleted. Apps just get turned off, and `undo.bat` turns them all back on.
 
+This is built off [fire-tv-cleanup](https://github.com/itsmeterrylin/fire-tv-cleanup) by itsmeterrylin.
+I used their prompt, scripts and launcher and set it all up for my TV. Go check theirs out if you have a
+different TV, it covers a lot more models.
+
 ![home screen](pics/home.png)
 
 ## What you need
@@ -104,6 +108,10 @@ remove the old one first. That just resets your dock order.
 
 ## Credits
 
-Based on [tv-vibehack](https://github.com/Gathin23/tv-vibehack) by Gathin (MIT license, see `LICENSE`).
+- [fire-tv-cleanup](https://github.com/itsmeterrylin/fire-tv-cleanup) by itsmeterrylin. The prompt, the
+  debloat approach, the ADB scripts and the home screen launcher all come from there.
+- [tv-vibehack](https://github.com/Gathin23/tv-vibehack) by Gathin, which fire-tv-cleanup is forked from
+  (MIT license, see `LICENSE`).
+
 Uses the Outfit font (SIL Open Font License, see `launcher/FONT-LICENSE-OFL.txt`). The screensaver photos
 in the launcher are from Unsplash, see [CREDITS.md](CREDITS.md).
