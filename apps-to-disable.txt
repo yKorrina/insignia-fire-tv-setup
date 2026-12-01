@@ -1,0 +1,54 @@
+# Stuff that setup.bat turns off. Nothing gets uninstalled, it's all just disabled
+# and undo.bat turns it back on.
+#
+# Want to keep something? Put a # in front of the line (or delete it) before running setup.
+
+# Amazon tracking / usage data
+com.amazon.device.telemetry.emitter
+com.amazon.wirelessmetrics.service
+com.amazon.neo.minerva
+com.amazon.neo.minerva.logcat
+com.amazon.dp.logger
+com.amazon.perfcollection
+com.amazon.client.metrics.api
+
+# Ads and "recommended" junk
+com.amazon.hybridadidservice           # advertising id
+com.amazon.kso.blackbird               # sponsored screensaver ads
+com.amazon.shoptv.client               # shopping
+com.amazon.minitv.android.app          # miniTV
+com.amazon.sneakpeek                   # autoplay previews on Amazon's home screen
+com.amazon.tv.democontent.provider     # store demo stuff
+com.amazon.media.recommendations       # recommendation rows
+com.amazon.tv.earlyaccess
+
+# Stuff for other countries (European satellite apps, UK teletext thing)
+com.mediatek.opapp
+org.obs.mhegservice
+
+# Preinstalled apps
+com.apple.airplay.amazon.airplay       # AirPlay
+com.amazon.cloud9                      # Silk browser
+com.amazon.bueller.photos              # Amazon Photos
+com.amazon.smarthomemapviewapp         # Alexa smart home
+com.amazon.tv.matter
+com.amazon.tv.mattercohost
+com.amazon.tmm.tutorial                # tutorial videos
+com.amazon.storm.lightning.tutorial    # tutorial videos
+com.amazon.tahoe                       # Amazon Kids
+com.amazon.hedwig                      # News
+
+# Streaming apps (you can get the ones you want back from the Appstore or with "tv enable")
+com.netflix.ninja                      # Netflix
+com.amazon.firebat                     # Prime Video
+com.amazon.bueller.music               # Amazon Music
+com.amazon.spiderpork                  # Luna
+
+# Alexa, casting, update nagging
+com.amazon.vizzini                     # Alexa voice
+com.amazon.tv.alexaalerts
+com.amazon.tv.alexanotifications
+com.amazon.cast.sink                   # screen mirroring
+com.amazon.dialservice                 # cast button in phone apps
+com.amazon.awvflingreceiver            # casting
+com.amazon.tv.forcedotaupdater.v2      # forced update popups (normal updates still work)

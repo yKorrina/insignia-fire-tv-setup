@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launcher configuration. Edit this file, then run launcher/build-and-install.sh.
+  Package names: on the TV run `pm list packages` (tools/tv.py 'pm list packages').
+-->
+<resources>
+
+    <!-- Starting dock, left to right. Apps that are not installed yet keep their slot and appear as soon as they
+         are installed (YouTube here). After the first start the dock is edited on the TV (hold OK or press Menu on
+         an app) and saved on the device; to start over from this list, clear the launcher's data:
+         tools/tv.py 'pm clear com.gathin.tvhome' -->
+    <string-array name="dock_apps">
+        <item>com.android.documentsui</item>      <!-- Files -->
+        <item>com.amazon.tv.localgallery</item>   <!-- Media Player -->
+        <item>com.amazon.venezia</item>           <!-- Appstore -->
+        <item>com.amazon.firetv.youtube</item>    <!-- YouTube -->
+    </string-array>
+
+    <!-- Apps never shown as tiles: system screens Fire OS lists as apps, and the Live TV app (the Inputs menu
+         already covers it). -->
+    <string-array name="hidden_apps">
+        <item>com.amazon.tv.livetv</item>
+        <item>com.amazon.tv.launcher</item>            <!-- Amazon's home screen -->
+        <item>com.amazon.ftv.profilepicker</item>      <!-- profile switcher -->
+        <item>com.amazon.ftv.screensaver</item>        <!-- screensaver settings -->
+        <item>com.amazon.ssm</item>                    <!-- system status panel -->
+        <item>com.amazon.tv.quicksettings.ui</item>    <!-- duplicate of Settings -->
+        <item>com.mediatek.opapp</item>                <!-- 16 European satellite-provider shortcuts -->
+    </string-array>
+
+    <!-- The TV's Live TV / tuner app, offered at the end of the Inputs menu. Leave empty to omit. -->
+    <string name="live_tv_package" translatable="false">com.amazon.tv.livetv</string>
+
+    <!-- Wallpaper behind the home screen. Empty = pitch black. Otherwise the name of an image in
+         res/drawable-nodpi without its extension (e.g. bg_night). A file pushed to
+         /sdcard/tvhome/wallpaper.jpg (or .png) overrides this without a rebuild. -->
+    <string name="wallpaper" translatable="false"></string>
+
+    <!-- Tiles per row in the grid, and the most apps the dock can hold. -->
+    <integer name="columns">4</integer>
+</resources>
