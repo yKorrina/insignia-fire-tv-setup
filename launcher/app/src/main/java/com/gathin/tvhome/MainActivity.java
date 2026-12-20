@@ -87,6 +87,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private SpringAnimation springX, springY;
     private float glassTargetX, glassTargetY;
     private boolean glassShown;
+    private boolean networkCallbackRegistered;
     private int lastFocused = 0;
     private float density;
 
@@ -250,7 +251,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         updateWifiLabel();
         handler.postDelayed(minuteTick, MINUTE_MS);
         ConnectivityManager cm = getSystemService(ConnectivityManager.class);
-        if (cm != null) cm.registerDefaultNetworkCallback(networkCallback);
+        if (cm != null && !networkCallbackRegistered) {
+            try {
+                cm.registerDefaultNetworkCallback(networkCallback);
+                networkCallbackRegistered = true;
+            } catch (Exception ignored) {
+            }
+        }
         afterLayout(() -> focusTile(lastFocused));
     }
 
@@ -259,7 +266,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         super.onPause();
         handler.removeCallbacks(minuteTick);
         ConnectivityManager cm = getSystemService(ConnectivityManager.class);
-        if (cm != null) cm.unregisterNetworkCallback(networkCallback);
+        if (cm != null && networkCallbackRegistered) {
+            try {
+                cm.unregisterNetworkCallback(networkCallback);
+            } catch (IllegalArgumentException ignored) {
+            }
+            networkCallbackRegistered = false;
+        }
         getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(PREF_LAST, adapter.pkgAt(lastFocused)).apply();
     }
 

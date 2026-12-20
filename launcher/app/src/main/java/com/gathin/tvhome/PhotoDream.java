@@ -62,6 +62,7 @@ public class PhotoDream extends DreamService {
         root.addView(clock);
         setContentView(root);
 
+        order.clear();
         for (int p : PHOTOS) order.add(p);
         Collections.shuffle(order);
         front.setAlpha(0f);
